@@ -1,0 +1,134 @@
+{
+  "skillTrees": [
+    {
+      "id": "core-commands",
+      "name": "核心命令",
+      "nameEn": "Core Commands",
+      "description": "掌握 Claude Code 最常用的斜杠命令",
+      "icon": "⚡",
+      "color": "#3B82F6",
+      "skills": [
+        {
+          "id": "prompt-basics",
+          "name": "斜杠命令入门",
+          "description": "认识 Claude Code 的斜杠命令系统",
+          "level": 1,
+          "icon": "⚡",
+          "prerequisites": [],
+          "unlockCondition": "complete_level_1",
+          "rewards": { "template": "slash-commands", "feature": "command-hints" }
+        },
+        {
+          "id": "context-management",
+          "name": "上下文管理",
+          "description": "掌握 /clear、/compact 等上下文管理命令",
+          "level": 2,
+          "icon": "🧹",
+          "prerequisites": ["prompt-basics"],
+          "unlockCondition": "complete_level_3",
+          "rewards": { "template": "context-tips", "feature": "context-helper" }
+        },
+        {
+          "id": "project-setup",
+          "name": "项目配置",
+          "description": "用 /init 和 CLAUDE.md 配置项目",
+          "level": 3,
+          "icon": "📋",
+          "prerequisites": ["context-management"],
+          "unlockCondition": "complete_level_4",
+          "rewards": { "template": "claude-md", "feature": "project-config" }
+        },
+        {
+          "id": "security",
+          "name": "权限与安全",
+          "description": "用 /permissions 管理 AI 的操作权限",
+          "level": 4,
+          "icon": "🔐",
+          "prerequisites": ["project-setup"],
+          "unlockCondition": "complete_level_9",
+          "rewards": { "template": "permissions", "feature": "security-checks" }
+        }
+      ]
+    },
+    {
+      "id": "efficiency",
+      "name": "效率工具",
+      "nameEn": "Efficiency Tools",
+      "description": "提升 Claude Code 使用效率的工具和技巧",
+      "icon": "🚀",
+      "color": "#10B981",
+      "skills": [
+        {
+          "id": "efficiency",
+          "name": "模型与成本",
+          "description": "用 /model 和 /cost 管理模型和费用",
+          "level": 1,
+          "icon": "💰",
+          "prerequisites": [],
+          "unlockCondition": "complete_level_6",
+          "rewards": { "template": "cost-tips", "feature": "cost-tracker" }
+        },
+        {
+          "id": "customization",
+          "name": "个性化配置",
+          "description": "用 /config 和 /vim 自定义 Claude Code",
+          "level": 2,
+          "icon": "⚙️",
+          "prerequisites": ["efficiency"],
+          "unlockCondition": "complete_level_11",
+          "rewards": { "template": "config-tips", "feature": "custom-settings" }
+        },
+        {
+          "id": "troubleshooting",
+          "name": "问题诊断",
+          "description": "用 /doctor 诊断和修复问题",
+          "level": 3,
+          "icon": "🩺",
+          "prerequisites": ["efficiency"],
+          "unlockCondition": "complete_level_10",
+          "rewards": { "template": "doctor-tips", "feature": "diagnostics" }
+        },
+        {
+          "id": "code-quality",
+          "name": "代码质量",
+          "description": "用 /review 审查代码质量",
+          "level": 4,
+          "icon": "🔍",
+          "prerequisites": ["customization"],
+          "unlockCondition": "complete_level_12",
+          "rewards": { "template": "review-tips", "feature": "code-reviewer" }
+        }
+      ]
+    },
+    {
+      "id": "automation",
+      "name": "自动化工作流",
+      "nameEn": "Automation Workflow",
+      "description": "用 Claude Code 实现开发流程自动化",
+      "icon": "🤖",
+      "color": "#F59E0B",
+      "skills": [
+        {
+          "id": "automation",
+          "name": "循环执行",
+          "description": "用 /loop 实现任务自动化",
+          "level": 1,
+          "icon": "🔁",
+          "prerequisites": [],
+          "unlockCondition": "complete_level_14",
+          "rewards": { "template": "loop-tips", "feature": "auto-runner" }
+        },
+        {
+          "id": "workflow",
+          "name": "工作流集成",
+          "description": "用 /design 和 /pr-comments 集成工作流",
+          "level": 2,
+          "icon": "🎨",
+          "prerequisites": ["automation"],
+          "unlockCondition": "complete_level_15",
+          "rewards": { "template": "workflow-tips", "feature": "workflow-editor" }
+        }
+      ]
+    }
+  ]
+}

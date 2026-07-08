@@ -1,0 +1,889 @@
+{
+  "missions": [
+    {
+      "id": 1,
+      "title": "初次接触",
+      "subtitle": "启动你的第一个 Claude Code 会话",
+      "category": "basics",
+      "difficulty": 1,
+      "xpReward": 80,
+      "icon": "🚀",
+      "unlockLevel": 0,
+      "scenario": {
+        "setting": "凌晨 2 点，你的手机响了。老板发来消息：「新项目明早要 demo，你负责！」",
+        "context": "你打开终端，面对着空空如也的文件夹。听说 Claude Code 能帮你，但你从未用过它。",
+        "objective": "启动 Claude Code，让它帮你创建一个 React 项目骨架"
+      },
+      "dialogue": [
+        { "speaker": "老板", "avatar": "👔", "text": "明早 9 点 demo，React 项目，要有登录页和仪表盘。你能搞定吗？" },
+        { "speaker": "你", "avatar": "😰", "text": "......能！（完蛋了）" },
+        { "speaker": "系统提示", "avatar": "💡", "text": "Claude Code 是一个 AI 编程助手，直接在你的终端里运行。输入 claude 启动它，然后就像和人说话一样告诉它你要做什么。" }
+      ],
+      "steps": [
+        {
+          "id": "launch",
+          "instruction": "输入 `claude` 启动 Claude Code",
+          "command": "claude",
+          "type": "exact",
+          "response": "✓ Claude Code v1.0 已启动\n> 你好！我是 Claude，准备好帮你写代码了。告诉我你需要什么？",
+          "hint": "直接在终端输入 claude 回车即可",
+          "xp": 10
+        },
+        {
+          "id": "request",
+          "instruction": "告诉 Claude 创建一个 React 项目，带登录页和仪表盘",
+          "command": null,
+          "type": "intent",
+          "keywords": ["react", "登录", "仪表盘"],
+          "response": "好的！我来帮你创建这个项目。\n\n正在执行：\n  ✓ 创建 React + TypeScript 项目结构\n  ✓ 创建 LoginPage.tsx（带表单验证）\n  ✓ 创建 Dashboard.tsx（带数据卡片）\n  ✓ 配置路由\n\n项目创建完成！运行 `npm start` 即可预览。",
+          "hint": "说话要包含关键词：react、登录、仪表盘",
+          "xp": 30
+        }
+      ],
+      "knowledge": {
+        "title": "Claude Code 基础",
+        "points": [
+          "在终端输入 `claude` 启动会话",
+          "用自然语言描述需求，就像和人说话",
+          "Claude Code 会直接在你的项目里创建和修改文件",
+          "它能看到你的整个项目结构"
+        ]
+      },
+      "completionMessage": "🎉 你在危机中活下来了！项目骨架已就绪，老板明天会看到的。",
+      "reward": { "skill": "basic-conversation", "badge": "first-blood" }
+    },
+    {
+      "id": 2,
+      "title": "刹车！",
+      "subtitle": "当 AI 跑偏时，你需要知道如何停止它",
+      "category": "basics",
+      "difficulty": 1,
+      "xpReward": 100,
+      "icon": "🛑",
+      "unlockLevel": 0,
+      "scenario": {
+        "setting": "你让 Claude 重构代码，结果它开始修改 50 个文件……",
+        "context": "屏幕上不断滚动着 Claude 正在编辑的文件列表，但方向完全不对！它误解了你的意思，正在大规模改写整个项目。",
+        "objective": "立刻停止 Claude 的失控行为"
+      },
+      "dialogue": [
+        { "speaker": "Claude", "avatar": "🤖", "text": "正在重构... 已修改 utils.ts、api.ts、store.ts、auth.ts、router.ts..." },
+        { "speaker": "你", "avatar": "😱", "text": "等等！这不是我要的！它理解错了！" },
+        { "speaker": "系统提示", "avatar": "💡", "text": "当 Claude 在做错误的事情时，使用 Escape 键或 /stop 命令立即中断它。越早停止，损失越小！" }
+      ],
+      "steps": [
+        {
+          "id": "stop",
+          "instruction": "输入 `/stop` 或按 Escape 键停止 Claude",
+          "command": "/stop",
+          "type": "exact_or_key",
+          "alternativeCommand": "Escape",
+          "response": "⛔ 已停止当前操作\n\n已回滚：修改了 3 个文件（已撤销），其余 47 个文件未受影响。\n\n提示：使用 /stop 越早，损失越小。",
+          "hint": "输入 /stop 停止",
+          "xp": 20
+        },
+        {
+          "id": "clarify",
+          "instruction": "重新告诉 Claude 你真正的需求（只重构 utils.ts）",
+          "command": null,
+          "type": "intent",
+          "keywords": ["utils", "只", "仅"],
+          "response": "明白！我来重构 utils.ts 文件：\n\n  ✓ 优化了 4 个工具函数\n  ✓ 添加了 TypeScript 类型\n  ✓ 提升了代码可读性\n\n只修改了 utils.ts，其他文件未受影响。",
+          "hint": "明确告诉 Claude 只处理 utils.ts",
+          "xp": 40
+        }
+      ],
+      "knowledge": {
+        "title": "/stop 命令",
+        "points": [
+          "Escape 键或 /stop 立即中断 Claude 的当前操作",
+          "Claude Code 支持增量撤销，停得越早损失越小",
+          "发现方向错误就立刻停，不要等它「做完」",
+          "停止后可以重新描述需求，更精确地表达"
+        ]
+      },
+      "completionMessage": "🛑 危机解除！学会了刹车，你就是一个负责任的 AI 操控者。",
+      "reward": { "skill": "stop-control", "badge": "emergency-brake" }
+    },
+    {
+      "id": 3,
+      "title": "记忆清除",
+      "subtitle": "切换任务时，让 Claude 忘掉之前的上下文",
+      "category": "basics",
+      "difficulty": 1,
+      "xpReward": 100,
+      "icon": "🧹",
+      "unlockLevel": 0,
+      "scenario": {
+        "setting": "你刚完成了支付模块，现在要切换去做用户管理功能",
+        "context": "Claude 还记着大量支付模块的代码细节。如果不清除，它可能把支付逻辑带入用户管理，导致混乱。",
+        "objective": "清除当前上下文，开始全新的任务"
+      },
+      "dialogue": [
+        { "speaker": "你", "avatar": "😤", "text": "好了，支付模块搞定了。现在来做用户管理..." },
+        { "speaker": "Claude", "avatar": "🤖", "text": "明白，关于用户管理，我建议和支付模块类似，使用 Stripe 的用户..."  },
+        { "speaker": "你", "avatar": "🤦", "text": "它又扯到 Stripe 了！两件事完全不相关！" },
+        { "speaker": "系统提示", "avatar": "💡", "text": "用 /clear 重置对话，让 Claude 从零开始，避免旧上下文干扰新任务。" }
+      ],
+      "steps": [
+        {
+          "id": "clear",
+          "instruction": "输入 `/clear` 清除当前会话上下文",
+          "command": "/clear",
+          "type": "exact",
+          "response": "🧹 上下文已清除\n\n之前的对话历史已完全重置。\n当前项目文件仍然保留。\n\n> 你好！全新开始，告诉我你要做什么？",
+          "hint": "输入 /clear 回车",
+          "xp": 20
+        },
+        {
+          "id": "new-task",
+          "instruction": "告诉 Claude 你要做用户管理功能",
+          "command": null,
+          "type": "intent",
+          "keywords": ["用户", "管理", "user"],
+          "response": "好的！用户管理功能，我来规划一下：\n\n  📋 UserList.tsx - 用户列表页\n  📋 UserDetail.tsx - 用户详情\n  📋 UserForm.tsx - 新增/编辑用户\n  📋 userApi.ts - API 接口封装\n\n要从哪个开始？",
+          "hint": "说明你要做用户管理，不提支付相关内容",
+          "xp": 40
+        }
+      ],
+      "knowledge": {
+        "title": "/clear 命令",
+        "points": [
+          "/clear 清除对话历史，但不删除你的文件",
+          "切换任务前应该 /clear，避免上下文污染",
+          "Claude 的记忆只存在于当前会话，/clear 后完全重置",
+          "好习惯：每个独立任务用全新的上下文"
+        ]
+      },
+      "completionMessage": "🧹 干净！新任务新开始，Claude 不再被旧思路干扰了。",
+      "reward": { "skill": "context-clear", "badge": "clean-slate" }
+    },
+    {
+      "id": 4,
+      "title": "上下文压缩",
+      "subtitle": "对话太长了？用 /compact 整理记忆",
+      "category": "intermediate",
+      "difficulty": 2,
+      "xpReward": 120,
+      "icon": "🗜️",
+      "unlockLevel": 0,
+      "scenario": {
+        "setting": "你和 Claude 已经对话了 3 小时，讨论了架构、写了代码、改了 bug……",
+        "context": "终端开始变慢，Claude 的回答也越来越不准确。上下文窗口快满了！但你不想 /clear——那会丢失所有重要信息。",
+        "objective": "用 /compact 压缩上下文，保留关键信息，释放空间"
+      },
+      "dialogue": [
+        { "speaker": "Claude", "avatar": "🤖", "text": "⚠️ 上下文使用率：91%，即将达到限制..." },
+        { "speaker": "你", "avatar": "😬", "text": "不能 /clear，我们讨论了太多重要东西了！" },
+        { "speaker": "系统提示", "avatar": "💡", "text": "/compact 会把整个对话历史压缩成一份摘要，保留关键信息的同时释放大量空间。你还可以告诉它「重点保留什么」。" }
+      ],
+      "steps": [
+        {
+          "id": "compact",
+          "instruction": "输入 `/compact` 压缩上下文",
+          "command": "/compact",
+          "type": "exact",
+          "response": "🗜️ 正在压缩上下文...\n\n已将 47 轮对话压缩为结构化摘要：\n  ✓ 保留：项目架构决策\n  ✓ 保留：已完成的功能列表\n  ✓ 保留：待解决的 bug\n  ✓ 清除：具体对话细节\n\n上下文使用率：91% → 23%\n释放空间：68%",
+          "hint": "直接输入 /compact 回车",
+          "xp": 25
+        },
+        {
+          "id": "compact-focus",
+          "instruction": "再次压缩，并指定「重点保留数据库 schema」",
+          "command": "/compact 重点保留数据库 schema",
+          "type": "starts_with",
+          "prefix": "/compact",
+          "response": "🗜️ 压缩完成（优先保留数据库相关内容）\n\n摘要中已突出显示：\n  ✓ users 表结构（id, email, role, created_at）\n  ✓ posts 表结构（id, user_id, title, content）\n  ✓ 外键关系\n  ✓ 索引配置\n\n上下文使用率：91% → 18%",
+          "hint": "输入 /compact 后加上你想保留的内容描述",
+          "xp": 50
+        }
+      ],
+      "knowledge": {
+        "title": "/compact 命令",
+        "points": [
+          "/compact 把长对话压缩成摘要，释放上下文空间",
+          "/compact [指令] 可以指定压缩时优先保留什么",
+          "不同于 /clear，/compact 保留关键信息",
+          "在长时间工作任务中，定期 /compact 是好习惯"
+        ]
+      },
+      "completionMessage": "🗜️ 空间释放！可以继续战斗了，而且重要信息都还在。",
+      "reward": { "skill": "context-compact", "badge": "memory-master" }
+    },
+    {
+      "id": 5,
+      "title": "@引用文件",
+      "subtitle": "精准地给 Claude 添加上下文",
+      "category": "intermediate",
+      "difficulty": 2,
+      "xpReward": 130,
+      "icon": "📎",
+      "unlockLevel": 0,
+      "scenario": {
+        "setting": "你发现了一个奇怪的 bug，只在 auth.ts 里出现",
+        "context": "你要让 Claude 帮你找 bug，但如果把整个项目扔给它，它会淹没在无关代码里。最好的方式是精准地把 auth.ts 这个文件递给它。",
+        "objective": "使用 @ 符号引用具体文件，让 Claude 专注分析"
+      },
+      "dialogue": [
+        { "speaker": "你", "avatar": "😤", "text": "auth.ts 里有个 bug，登录总是失败，但我找不到在哪！" },
+        { "speaker": "Claude", "avatar": "🤖", "text": "你能把 auth.ts 的内容给我看看吗？" },
+        { "speaker": "系统提示", "avatar": "💡", "text": "使用 @filename 可以直接把文件内容添加到上下文。比 Ctrl+C 粘贴更快，也不会丢失格式。" }
+      ],
+      "steps": [
+        {
+          "id": "at-file",
+          "instruction": "输入 `@auth.ts 帮我找这里的 bug`",
+          "command": "@auth.ts",
+          "type": "starts_with",
+          "prefix": "@auth.ts",
+          "response": "📎 已加载 auth.ts (142 行)\n\n分析中...\n\n发现问题！第 67 行：\n\n```typescript\n// ❌ 错误写法\nif (token = localStorage.getItem('token')) {\n```\n\n这是赋值（=）而不是比较（===）！\n\n```typescript\n// ✅ 正确写法\nif (token === localStorage.getItem('token')) {\n```\n\n这会导致 token 总是被覆盖，所以登录总是失败。",
+          "hint": "输入 @auth.ts 加上你的问题描述",
+          "xp": 30
+        },
+        {
+          "id": "at-multiple",
+          "instruction": "引用多个文件：`@auth.ts @api.ts 检查这两个文件的交互`",
+          "command": "@auth.ts @api.ts",
+          "type": "starts_with",
+          "prefix": "@auth.ts @api",
+          "response": "📎 已加载 auth.ts + api.ts\n\n发现跨文件问题！\n\nauth.ts 第 89 行期望 token 格式：`Bearer {token}`\napi.ts 第 23 行实际发送：`{token}`（缺少 Bearer 前缀）\n\n这就是为什么 API 调用总是 401 Unauthorized。",
+          "hint": "用空格分隔多个 @文件名",
+          "xp": 60
+        }
+      ],
+      "knowledge": {
+        "title": "@文件引用",
+        "points": [
+          "@filename 把指定文件内容添加到当前上下文",
+          "可以同时引用多个文件：@file1.ts @file2.ts",
+          "精准引用比「帮我看整个项目」效率高得多",
+          "@ 还可以引用文件夹：@src/components/"
+        ]
+      },
+      "completionMessage": "📎 精准定位！用 @ 引用文件就像用手指指着说「看这里」，比描述高效 10 倍。",
+      "reward": { "skill": "file-reference", "badge": "precision-strike" }
+    },
+    {
+      "id": 6,
+      "title": "项目记忆",
+      "subtitle": "用 CLAUDE.md 让 Claude 永远记住你的规则",
+      "category": "intermediate",
+      "difficulty": 2,
+      "xpReward": 150,
+      "icon": "🧠",
+      "unlockLevel": 0,
+      "scenario": {
+        "setting": "你第 100 次告诉 Claude「用 pnpm 不要用 npm」……",
+        "context": "每次新会话你都要重复说一遍项目规则、技术栈、代码风格。这太烦了！CLAUDE.md 是解决这个问题的终极方案。",
+        "objective": "初始化 CLAUDE.md，让 Claude 永久记住你的项目规则"
+      },
+      "dialogue": [
+        { "speaker": "你", "avatar": "😤", "text": "又用 npm 了！我说了多少次了，这个项目用 pnpm！" },
+        { "speaker": "Claude", "avatar": "😅", "text": "抱歉！我没有记录这个规则..." },
+        { "speaker": "你", "avatar": "💡", "text": "我要让它永远记住！不能每次都说！" },
+        { "speaker": "系统提示", "avatar": "📋", "text": "CLAUDE.md 是 Claude Code 的「项目大脑」。放在项目根目录，Claude 每次启动都会自动读取它，永久记住你的规则。" }
+      ],
+      "steps": [
+        {
+          "id": "init",
+          "instruction": "输入 `/init` 让 Claude 自动生成初始 CLAUDE.md",
+          "command": "/init",
+          "type": "exact",
+          "response": "📋 正在分析项目...\n\n已生成 CLAUDE.md：\n\n```markdown\n# 项目规范\n\n## 包管理器\n使用 pnpm（不要使用 npm 或 yarn）\n\n## 技术栈\n- React 18 + TypeScript\n- Tailwind CSS\n- Zustand（状态管理）\n\n## 代码风格\n- 函数组件 + Hooks\n- 文件名：PascalCase\n```\n\n✓ CLAUDE.md 已创建，从现在起每次会话自动加载。",
+          "hint": "输入 /init 回车，Claude 会自动分析项目生成规范",
+          "xp": 30
+        },
+        {
+          "id": "memory-edit",
+          "instruction": "输入 `/memory` 编辑 CLAUDE.md，添加「测试必须用 vitest」",
+          "command": "/memory",
+          "type": "exact",
+          "response": "📝 打开 CLAUDE.md 编辑器...\n\n当前内容：\n  - 包管理器：pnpm ✓\n  - 技术栈配置 ✓\n  - 代码风格 ✓\n\n你可以直接告诉我要添加什么规则：",
+          "hint": "输入 /memory 打开内存编辑",
+          "xp": 20
+        },
+        {
+          "id": "add-rule",
+          "instruction": "告诉 Claude 添加 vitest 测试规则",
+          "command": null,
+          "type": "intent",
+          "keywords": ["vitest", "测试", "test"],
+          "response": "✓ 已添加到 CLAUDE.md：\n\n```markdown\n## 测试框架\n使用 vitest（不要使用 jest）\n运行测试：pnpm test\n```\n\n从下次会话开始，Claude 会自动遵守这条规则。",
+          "hint": "告诉 Claude 关于 vitest 的规则",
+          "xp": 60
+        }
+      ],
+      "knowledge": {
+        "title": "CLAUDE.md 项目记忆",
+        "points": [
+          "/init 自动分析项目，生成初始 CLAUDE.md",
+          "/memory 命令可以编辑 CLAUDE.md",
+          "CLAUDE.md 每次启动自动读取，规则永久生效",
+          "记录：包管理器、代码风格、测试框架、项目架构",
+          "~/claude/CLAUDE.md 对所有项目生效"
+        ]
+      },
+      "completionMessage": "🧠 永久记忆！再也不用重复说规则了，Claude 会一直记得。",
+      "reward": { "skill": "claude-md", "badge": "memory-architect" }
+    },
+    {
+      "id": 7,
+      "title": "先规划，再行动",
+      "subtitle": "用 /plan 避免大任务翻车",
+      "category": "intermediate",
+      "difficulty": 3,
+      "xpReward": 160,
+      "icon": "📐",
+      "unlockLevel": 0,
+      "scenario": {
+        "setting": "你要重构整个认证系统，这是个大工程",
+        "context": "直接让 Claude 开始重构是危险的——它可能会走弯路，或者在没有你确认的情况下做出错误决策。用 /plan 先让它规划，你审查后再执行。",
+        "objective": "使用 /plan 让 Claude 先制定方案，避免盲目动手"
+      },
+      "dialogue": [
+        { "speaker": "你", "avatar": "🤔", "text": "我要重构整个认证系统，用 OAuth2，支持 GitHub 和 Google 登录..." },
+        { "speaker": "Claude", "avatar": "🤖", "text": "好的，我来开始——" },
+        { "speaker": "你", "avatar": "✋", "text": "等等！先让它规划，我要先看看它的方案！" },
+        { "speaker": "系统提示", "avatar": "💡", "text": "/plan 模式下，Claude 只规划不执行。你审查计划、提出修改，满意后再说「执行」。" }
+      ],
+      "steps": [
+        {
+          "id": "plan",
+          "instruction": "输入 `/plan 重构认证系统，支持 OAuth2，GitHub 和 Google 登录`",
+          "command": "/plan",
+          "type": "starts_with",
+          "prefix": "/plan",
+          "response": "📐 规划模式（只规划，不执行）\n\n**认证系统重构方案**\n\n**第一阶段：基础设施**\n  1. 安装 next-auth 库\n  2. 配置 OAuth2 Provider\n  3. 创建 auth.config.ts\n\n**第二阶段：Provider 接入**\n  4. GitHub OAuth 配置（需要 GitHub App 密钥）\n  5. Google OAuth 配置（需要 Google Cloud Console）\n\n**第三阶段：UI 更新**\n  6. 更新登录页，添加社交登录按钮\n  7. 处理回调路由\n  8. 更新用户会话管理\n\n**预计影响文件：11 个**\n\n这个计划可以吗？需要修改哪里？",
+          "hint": "输入 /plan 加上任务描述",
+          "xp": 40
+        },
+        {
+          "id": "approve",
+          "instruction": "确认方案，告诉 Claude「可以，按计划执行」",
+          "command": null,
+          "type": "intent",
+          "keywords": ["执行", "可以", "开始", "ok", "好"],
+          "response": "✅ 收到确认，开始执行...\n\n  ✓ 安装 next-auth@5.0\n  ✓ 创建 auth.config.ts\n  ✓ 配置 GitHub Provider\n  ✓ 配置 Google Provider\n  ✓ 更新 LoginPage.tsx\n  ✓ 创建 /api/auth/[...nextauth] 路由\n\n重构完成！11 个文件已更新。",
+          "hint": "表示同意让 Claude 执行这个计划",
+          "xp": 60
+        }
+      ],
+      "knowledge": {
+        "title": "/plan 规划模式",
+        "points": [
+          "/plan [任务] 让 Claude 只规划不执行",
+          "大任务先规划，审查后再执行，避免返工",
+          "可以在规划阶段修改方向，成本最低",
+          "确认计划后告诉 Claude「执行」才开始动手"
+        ]
+      },
+      "completionMessage": "📐 聪明！先看地图再出发，重构顺利完成，没有走弯路。",
+      "reward": { "skill": "plan-mode", "badge": "strategic-mind" }
+    },
+    {
+      "id": 8,
+      "title": "上下文侦探",
+      "subtitle": "用 /context 监控你的上下文使用量",
+      "category": "intermediate",
+      "difficulty": 2,
+      "xpReward": 110,
+      "icon": "🔍",
+      "unlockLevel": 0,
+      "scenario": {
+        "setting": "Claude 开始给奇怪的答案，你怀疑是上下文窗口的问题",
+        "context": "上下文窗口就像 Claude 的「工作记忆」。当它接近满的时候，Claude 会开始「忘事」，给出不准确的答案。",
+        "objective": "检查当前上下文使用量，并采取行动"
+      },
+      "dialogue": [
+        { "speaker": "Claude", "avatar": "🤖", "text": "...根据你刚才说的 LoginPage 组件..." },
+        { "speaker": "你", "avatar": "😕", "text": "我根本没说过 LoginPage？它在胡说什么？" },
+        { "speaker": "系统提示", "avatar": "💡", "text": "Claude 说错了，可能是上下文太满了。用 /context 查看使用率，决定是 /compact 还是 /clear。" }
+      ],
+      "steps": [
+        {
+          "id": "context",
+          "instruction": "输入 `/context` 查看当前上下文使用量",
+          "command": "/context",
+          "type": "exact",
+          "response": "📊 上下文使用情况\n\n  已使用：187,432 tokens\n  总容量：200,000 tokens\n  使用率：93.7% ⚠️\n\n  构成：\n  ├── 对话历史：142,000 tokens (75.8%)\n  ├── 代码文件：38,000 tokens (20.3%)\n  └── 系统提示：7,432 tokens (3.9%)\n\n  建议：立即使用 /compact 或 /clear",
+          "hint": "输入 /context 回车",
+          "xp": 20
+        },
+        {
+          "id": "decide",
+          "instruction": "上下文 93%，使用 `/compact` 压缩（保留信息）而不是 /clear（清空）",
+          "command": "/compact",
+          "type": "exact",
+          "response": "🗜️ 压缩中...\n\n  使用率：93.7% → 21.3%\n  节省：144,000 tokens\n  保留：所有关键代码决策和任务状态\n\nClaude 现在可以正常工作了。",
+          "hint": "选 /compact 而不是 /clear，保留工作成果",
+          "xp": 50
+        }
+      ],
+      "knowledge": {
+        "title": "/context 监控",
+        "points": [
+          "/context 显示 token 使用量和构成",
+          "超过 80% 时 Claude 答案质量开始下降",
+          "超过 90% 必须 /compact 或 /clear",
+          "定期检查 /context 是专业开发者的习惯"
+        ]
+      },
+      "completionMessage": "🔍 侦探！你找到了问题根源，Claude 恢复正常了。",
+      "reward": { "skill": "context-monitor", "badge": "context-detective" }
+    },
+    {
+      "id": 9,
+      "title": "MCP 超级连接",
+      "subtitle": "给 Claude 连接真实的工具和数据库",
+      "category": "advanced",
+      "difficulty": 3,
+      "xpReward": 200,
+      "icon": "🔌",
+      "unlockLevel": 0,
+      "scenario": {
+        "setting": "生产环境出了 bug，你需要 Claude 直接查询数据库分析",
+        "context": "通过 MCP（Model Context Protocol），Claude 可以直接连接到你的 Postgres 数据库、GitHub、Sentry 等工具，真正自动化工作流。",
+        "objective": "使用 /mcp 连接 PostgreSQL，让 Claude 直接查询数据库"
+      },
+      "dialogue": [
+        { "speaker": "你", "avatar": "😰", "text": "用户报告无法登录！可能是数据库问题，但我不知道查哪里..." },
+        { "speaker": "Claude", "avatar": "🤖", "text": "如果我能直接连接数据库就好了..." },
+        { "speaker": "系统提示", "avatar": "💡", "text": "MCP 就是给 Claude 插手的接口。连接后，Claude 可以直接执行数据库查询、调用 API，真正成为你的自动化助手。" }
+      ],
+      "steps": [
+        {
+          "id": "mcp-list",
+          "instruction": "输入 `/mcp` 查看可用的 MCP 服务器",
+          "command": "/mcp",
+          "type": "exact",
+          "response": "🔌 MCP 服务器管理\n\n可用服务器：\n  ● postgres-local    [已连接] postgresql://localhost/myapp\n  ○ github            [未连接] 需要 token\n  ○ sentry            [未连接] 需要 DSN\n  ○ stripe            [未连接] 需要 API key\n\n输入服务器名称连接，或 /mcp add <url> 添加新服务器",
+          "hint": "输入 /mcp 查看列表",
+          "xp": 20
+        },
+        {
+          "id": "query",
+          "instruction": "告诉 Claude「查询最近 1 小时内登录失败的用户」",
+          "command": null,
+          "type": "intent",
+          "keywords": ["查询", "登录", "失败", "用户"],
+          "response": "🔍 执行 SQL 查询...\n\nSELECT email, failed_attempts, locked_until \nFROM users \nWHERE last_failed_login > NOW() - INTERVAL '1 hour'\nORDER BY failed_attempts DESC;\n\n结果（23 条记录）：\n  user@example.com  |  5次  |  锁定至 17:30\n  test@test.com     |  5次  |  锁定至 17:28\n  ...\n\n发现！23 个账户被锁定，触发了反暴力破解机制。\n可能原因：昨晚部署时密码 hash 算法从 bcrypt 改成了 argon2，导致所有旧密码验证失败。",
+          "hint": "描述你要查询的内容",
+          "xp": 100
+        }
+      ],
+      "knowledge": {
+        "title": "MCP 工具连接",
+        "points": [
+          "MCP 让 Claude 能直接操作外部工具和数据库",
+          "/mcp 查看和管理 MCP 服务器连接",
+          "常用：PostgreSQL、MySQL、GitHub、Sentry、Stripe",
+          "连接后 Claude 可以执行查询、创建 PR、分析日志",
+          "安全：只连接可信的 MCP 服务器"
+        ]
+      },
+      "completionMessage": "🔌 Claude 变成了真正的全栈助手！能查数据库、能读日志、能提 PR。",
+      "reward": { "skill": "mcp-tools", "badge": "tool-master" }
+    },
+    {
+      "id": 10,
+      "title": "子代理军团",
+      "subtitle": "派出多个 AI 并行工作，效率翻倍",
+      "category": "advanced",
+      "difficulty": 4,
+      "xpReward": 220,
+      "icon": "⚡",
+      "unlockLevel": 0,
+      "scenario": {
+        "setting": "你有 4 个相互独立的任务需要同时完成",
+        "context": "子代理（Subagent）是独立的 Claude 实例，有自己的上下文窗口。让多个子代理并行工作，相当于同时有 4 个 Claude 帮你干活！",
+        "objective": "理解子代理机制，派出子代理并行处理任务"
+      },
+      "dialogue": [
+        { "speaker": "你", "avatar": "😤", "text": "要写 4 个模块：用户、产品、订单、支付。一个个来太慢了..." },
+        { "speaker": "系统提示", "avatar": "💡", "text": "子代理能并行工作！告诉 Claude「并行处理」这 4 个任务，它会启动多个子代理同时工作，时间减少 75%！" }
+      ],
+      "steps": [
+        {
+          "id": "parallel",
+          "instruction": "告诉 Claude「并行创建 4 个模块：用户、产品、订单、支付」",
+          "command": null,
+          "type": "intent",
+          "keywords": ["并行", "同时", "4个", "模块"],
+          "response": "⚡ 启动并行子代理...\n\n  子代理 1 → 用户模块   [████████████] 完成\n  子代理 2 → 产品模块   [████████████] 完成\n  子代理 3 → 订单模块   [████████████] 完成\n  子代理 4 → 支付模块   [████████████] 完成\n\n耗时：2分18秒（串行需要约 9 分钟）\n\n  ✓ UserModule.tsx + userApi.ts\n  ✓ ProductModule.tsx + productApi.ts\n  ✓ OrderModule.tsx + orderApi.ts\n  ✓ PaymentModule.tsx + paymentApi.ts\n\n4 个模块全部完成！",
+          "hint": "明确说「并行」或「同时」创建多个独立模块",
+          "xp": 120
+        }
+      ],
+      "knowledge": {
+        "title": "子代理并行工作",
+        "points": [
+          "子代理是独立的 Claude 实例，有独立上下文",
+          "多个子代理可以并行处理不相关的任务",
+          "适合：同时开发多个独立模块",
+          "每个子代理完成后把结果报告给主代理",
+          "使用较小/便宜的模型给子代理可以节省成本"
+        ]
+      },
+      "completionMessage": "⚡ 效率爆炸！4 个 Claude 同时工作，2 分钟完成了 9 分钟的任务！",
+      "reward": { "skill": "subagents", "badge": "commander" }
+    },
+    {
+      "id": 11,
+      "title": "Git 魔法",
+      "subtitle": "用 Git Worktree 让多个 Claude 互不干扰",
+      "category": "advanced",
+      "difficulty": 4,
+      "xpReward": 200,
+      "icon": "🌿",
+      "unlockLevel": 0,
+      "scenario": {
+        "setting": "你需要同时在 3 个不同 feature branch 上工作",
+        "context": "普通的多开 Claude 会互相修改同一批文件，导致冲突。Git Worktree 让每个 Claude 在独立的工作目录里操作，完全隔离！",
+        "objective": "学习 Git Worktree 配合 Claude Code 实现真正的并行开发"
+      },
+      "dialogue": [
+        { "speaker": "你", "avatar": "🤔", "text": "我要同时开发 3 个 feature，但只有一个代码目录..." },
+        { "speaker": "系统提示", "avatar": "💡", "text": "git worktree add 可以从同一个 git 仓库创建多个独立工作目录。每个目录跑一个 Claude，互不干扰！" }
+      ],
+      "steps": [
+        {
+          "id": "worktree",
+          "instruction": "输入 `git worktree add ../feature-auth feature/auth`",
+          "command": "git worktree add",
+          "type": "starts_with",
+          "prefix": "git worktree",
+          "response": "🌿 创建 Worktree...\n\n  ✓ 创建目录：../feature-auth\n  ✓ 检出分支：feature/auth\n\n现在你有 3 个独立工作目录：\n  📁 ./myapp          → main 分支\n  📁 ../feature-auth  → feature/auth\n  📁 ../feature-pay   → feature/payment\n\n在每个目录运行 claude，3 个 Claude 并行工作，文件完全隔离！",
+          "hint": "输入 git worktree add 创建独立工作目录",
+          "xp": 120
+        }
+      ],
+      "knowledge": {
+        "title": "Git Worktree 并行开发",
+        "points": [
+          "git worktree add <path> <branch> 创建独立工作目录",
+          "每个 worktree 共享 git 历史，但有独立工作文件",
+          "在不同 worktree 各启动一个 claude 实现真正并行",
+          "不同于克隆仓库，worktree 共用存储更高效",
+          "开发完成后 git worktree remove 清理"
+        ]
+      },
+      "completionMessage": "🌿 3 个 Claude 同时在 3 个 branch 工作，互不干扰。这才是并发开发！",
+      "reward": { "skill": "git-worktree", "badge": "parallel-master" }
+    },
+    {
+      "id": 12,
+      "title": "权限掌控",
+      "subtitle": "理解 Claude Code 的权限模式",
+      "category": "mastery",
+      "difficulty": 5,
+      "xpReward": 300,
+      "icon": "🔐",
+      "unlockLevel": 0,
+      "scenario": {
+        "setting": "你要在 CI/CD 流水线里自动运行 Claude Code，但它总是在等待你点击「允许」",
+        "context": "Claude Code 默认会请求人工确认危险操作。在自动化场景（如 CI/CD），你需要了解不同权限模式来控制这个行为。",
+        "objective": "理解并配置 Claude Code 的权限模式"
+      },
+      "dialogue": [
+        { "speaker": "CI/CD", "avatar": "🤖", "text": "等待人工确认... 等待人工确认... 超时！" },
+        { "speaker": "你", "avatar": "😩", "text": "自动化脚本里根本没有人来点确认！" },
+        { "speaker": "系统提示", "avatar": "💡", "text": "Claude Code 有三种权限模式：默认模式（需要确认）、自动接受（--dangerously-skip-permissions）、只读模式（--no-permissions）。" }
+      ],
+      "steps": [
+        {
+          "id": "permission-mode",
+          "instruction": "输入 `/help permissions` 了解权限模式",
+          "command": "/help permissions",
+          "type": "starts_with",
+          "prefix": "/help",
+          "response": "🔐 权限模式说明\n\n**默认模式**（推荐日常使用）\n  claude\n  - 危险操作需要人工确认\n  - 最安全，适合开发中\n\n**自动模式**（CI/CD 场景）\n  claude --dangerously-skip-permissions\n  - 自动允许所有操作\n  - ⚠️ 仅在可信环境中使用\n\n**只读模式**（代码审查）\n  claude --no-permissions\n  - 只能读取，不能修改文件\n  - 适合代码审查、分析",
+          "hint": "输入 /help permissions 查看权限说明",
+          "xp": 50
+        },
+        {
+          "id": "auto-mode",
+          "instruction": "为 CI 场景输入正确命令：`claude --dangerously-skip-permissions`",
+          "command": "claude --dangerously-skip-permissions",
+          "type": "exact",
+          "response": "⚠️ 已进入自动权限模式\n\n  所有文件操作：自动允许\n  命令执行：自动允许\n  网络请求：自动允许\n\n  适用场景：✓ CI/CD 自动化\n  不适用：✗ 在可疑/不可信环境中\n\n✓ CI/CD 流水线现在可以无人值守运行了！",
+          "hint": "完整输入 claude --dangerously-skip-permissions",
+          "xp": 100
+        }
+      ],
+      "knowledge": {
+        "title": "Claude Code 权限模式",
+        "points": [
+          "默认模式：危险操作需要确认，适合日常开发",
+          "--dangerously-skip-permissions：全自动，仅用于 CI/CD",
+          "--no-permissions：只读模式，适合代码审查",
+          "在不可信环境中永远不要用 skip-permissions",
+          "可以通过 CLAUDE.md 配置默认权限行为"
+        ]
+      },
+      "completionMessage": "🔐 权限掌握！你知道了什么时候该让 Claude 自由行动，什么时候需要控制它。",
+      "reward": { "skill": "permissions", "badge": "permission-god" }
+    },
+    {
+      "id": 13,
+      "title": "视觉分析",
+      "subtitle": "让 Claude 看懂图片和设计稿",
+      "category": "advanced",
+      "difficulty": 3,
+      "xpReward": 180,
+      "icon": "👁️",
+      "unlockLevel": 0,
+      "scenario": {
+        "setting": "设计师发来一张登录页的 UI 截图，要求你今天下班前像素级还原。",
+        "context": "Claude 不仅能读代码，还能看图片！你可以直接把图片传给它，让它帮你生成前端代码。",
+        "objective": "使用 @ 引用图片文件，让 Claude 生成对应的 UI 代码"
+      },
+      "dialogue": [
+        { "speaker": "设计师", "avatar": "🎨", "text": "这是最新的登录页设计 mockup.png，下班前能搞定吗？" },
+        { "speaker": "你", "avatar": "😫", "text": "又来？手写 CSS 要累死了..." },
+        { "speaker": "系统提示", "avatar": "💡", "text": "就像引用代码文件一样，你可以使用 @mockup.png 把图片传给 Claude，它能完美理解截图并生成对应的 Tailwind 代码！" }
+      ],
+      "steps": [
+        {
+          "id": "vision",
+          "instruction": "输入 `@mockup.png 帮我把这个设计图写成 React 组件`",
+          "command": "@mockup.png",
+          "type": "starts_with",
+          "prefix": "@mockup.png",
+          "response": "👁️ 已加载图片：mockup.png (2.4MB)\n\n分析设计图中...\n- 发现居中卡片布局\n- 发现深色模式渐变背景\n- 发现包含 email 和 password 的表单\n\n正在生成 LoginPage.tsx...\n✓ 组件已生成！使用了 Tailwind CSS 完美还原了设计稿中的阴影和圆角。",
+          "hint": "用 @mockup.png 引用图片，并说明你的需求",
+          "xp": 180
+        }
+      ],
+      "knowledge": {
+        "title": "视觉能力 (Vision)",
+        "points": [
+          "Claude Code 原生支持多模态视觉能力",
+          "使用 @filename.png 即可让 Claude 分析图片",
+          "非常适合：UI 截图转代码、架构图转代码、流程图分析",
+          "可以将图片和代码文件一起提供，如 @mockup.png @login.tsx"
+        ]
+      },
+      "completionMessage": "👁️ 太神了！一张截图直接变成完美代码，今天可以准时下班了！",
+      "reward": { "skill": "vision", "badge": "pixel-perfect" }
+    },
+    {
+      "id": 14,
+      "title": "模型切换",
+      "subtitle": "在不同模型间灵活切换以平衡成本与智力",
+      "category": "mastery",
+      "difficulty": 4,
+      "xpReward": 250,
+      "icon": "🔄",
+      "unlockLevel": 0,
+      "scenario": {
+        "setting": "你正在用 Claude 修改一些简单的文案，但看着 Tokens 在飞速燃烧...",
+        "context": "默认的 Claude 3.5 Sonnet 极其聪明但也相对昂贵。对于简单的查漏补缺任务，切换到 Haiku 模型会便宜得多，而且速度极快！",
+        "objective": "使用 /model 命令切换到更轻量的 Haiku 模型"
+      },
+      "dialogue": [
+        { "speaker": "你", "avatar": "💸", "text": "我只是想批量改一下变量名，用 Sonnet 感觉有点大材小用了..." },
+        { "speaker": "系统提示", "avatar": "💡", "text": "使用 /model 可以随时在会话中切换 AI 模型。遇到复杂重构用 Sonnet，简单任务换 Haiku，精打细算才是好工程师！" }
+      ],
+      "steps": [
+        {
+          "id": "model-switch",
+          "instruction": "输入 `/model` 查看并切换模型",
+          "command": "/model",
+          "type": "starts_with",
+          "prefix": "/model",
+          "response": "🔄 模型选择\n\n当前模型：claude-3-5-sonnet-20241022 (默认, 推荐)\n\n可用模型：\n1. claude-3-5-sonnet-20241022 - 最聪明，适合复杂编码\n2. claude-3-5-haiku-20241022 - 极速、高性价比，适合简单任务\n3. claude-3-opus-20240229 - 极强推理能力\n\n> 已为你切换至 claude-3-5-haiku-20241022 ⚡",
+          "hint": "输入 /model",
+          "xp": 250
+        }
+      ],
+      "knowledge": {
+        "title": "/model 模型切换",
+        "points": [
+          "/model 命令可以在会话中无缝切换底层 AI 模型",
+          "Haiku: 成本极低、速度极快，适合批量简单替换和格式化",
+          "Sonnet: 性价比最高，目前最强的写代码模型（默认）",
+          "Opus: 最强大的深度推理模型",
+          "合理切换模型可以大幅降低 API 使用成本"
+        ]
+      },
+      "completionMessage": "🔄 切换成功！你现在是懂得控制成本的资深架构师了。",
+      "reward": { "skill": "model-switch", "badge": "cost-optimizer" }
+    },
+    {
+      "id": 15,
+      "title": "成本审计",
+      "subtitle": "用 /cost 随时掌握 API 消费账单",
+      "category": "intermediate",
+      "difficulty": 2,
+      "xpReward": 120,
+      "icon": "💸",
+      "unlockLevel": 0,
+      "scenario": {
+        "setting": "你刚刚让 Claude 读完了整个后端的源码并做了一次大规模重构。看着成吨的代码，你突然有些心疼你的 Anthropic 账户余额。",
+        "context": "由于 Claude Code 是按 Tokens 计费的，长文本会话可能会产生较高成本。随时监控成本是好习惯。",
+        "objective": "使用 /cost 查看本次会话的具体花费"
+      },
+      "dialogue": [
+        { "speaker": "你", "avatar": "🥶", "text": "刚刚那波重构太爽了！但我传了 50 多个文件进去...这得多少钱啊？" },
+        { "speaker": "系统提示", "avatar": "💡", "text": "不要瞎猜！直接输入 /cost，Claude 会立刻告诉你当前会话消耗的精确金额。" }
+      ],
+      "steps": [
+        {
+          "id": "check-cost",
+          "instruction": "输入 `/cost` 查看账单",
+          "command": "/cost",
+          "type": "exact",
+          "response": "💸 会话成本统计\n\n- 输入 Tokens: 245,032 ($0.73)\n- 输出 Tokens: 8,420 ($0.12)\n- 缓存 Tokens: 1,204,500 ($0.36) ♻️ 命中缓存节省了大量成本！\n\n总计花费: $1.21\n当前月度限额: $10.00",
+          "hint": "输入 /cost 回车",
+          "xp": 100
+        }
+      ],
+      "knowledge": {
+        "title": "/cost 成本控制",
+        "points": [
+          "/cost 显示精确到美分的 API 消费明细",
+          "Claude Code 会自动利用 Prompt Caching (缓存) 来大幅降低长上下文成本",
+          "结合 /compact 和 /clear 可以有效避免成本失控",
+          "对于超大项目，不要盲目 @ 整个项目"
+        ]
+      },
+      "completionMessage": "💸 只要 $1.21！比起手写 3 小时，这杯咖啡钱花得太值了。",
+      "reward": { "skill": "cost-audit", "badge": "accountant" }
+    },
+    {
+      "id": 16,
+      "title": "环境配置",
+      "subtitle": "用 /config 定制你的终端体验",
+      "category": "basics",
+      "difficulty": 2,
+      "xpReward": 100,
+      "icon": "⚙️",
+      "unlockLevel": 0,
+      "scenario": {
+        "setting": "你不太习惯默认的主题颜色，并且希望 Claude 在修改代码前总是先打印完整的 Markdown diff 而不是直接覆盖。",
+        "context": "Claude Code 提供了丰富的全局配置，可以满足你定制化的终端偏好。",
+        "objective": "使用 /config 调整全局偏好"
+      },
+      "dialogue": [
+        { "speaker": "你", "avatar": "🤔", "text": "这终端界面的颜色能改吗？" },
+        { "speaker": "系统提示", "avatar": "💡", "text": "输入 /config 就可以打开交互式的设置菜单，你可以改主题、改快捷键、甚至配置自定义按键。" }
+      ],
+      "steps": [
+        {
+          "id": "open-config",
+          "instruction": "输入 `/config` 打开设置菜单",
+          "command": "/config",
+          "type": "starts_with",
+          "prefix": "/config",
+          "response": "⚙️ Claude Code 配置\n\n[1] 🎨 主题 (当前: dark)\n[2] 📝 自动格式化 (当前: on)\n[3] 🛡️ 权限级别 (当前: default)\n[4] 🌐 代理设置 (当前: none)\n\n> 提示：你也可以直接输入 `/config theme=light` 来快速修改",
+          "hint": "输入 /config 打开配置",
+          "xp": 80
+        }
+      ],
+      "knowledge": {
+        "title": "/config 全局配置",
+        "points": [
+          "/config 打开交互式的配置界面",
+          "/config key=value 可以进行快捷修改",
+          "配置保存在你的用户目录 ~/.claude.json 中，全局生效",
+          "可配置项包括：主题、网络代理、快捷键绑定等"
+        ]
+      },
+      "completionMessage": "⚙️ 你的终端，你做主。配置完成！",
+      "reward": { "skill": "configuration", "badge": "tinker" }
+    },
+    {
+      "id": 17,
+      "title": "时间线分叉",
+      "subtitle": "用 /branch 进行安全的实验性探索",
+      "category": "advanced",
+      "difficulty": 3,
+      "xpReward": 180,
+      "icon": "🌱",
+      "unlockLevel": 0,
+      "scenario": {
+        "setting": "目前代码跑得很好。你突然有了一个疯狂的想法：用 Rust 重写一部分核心逻辑！",
+        "context": "如果直接在当前对话里让 Claude 尝试，一旦失败，很难让它完全回滚记忆。/branch 可以在不破坏当前会话的情况下，开辟一条平行的「实验时间线」。",
+        "objective": "使用 /branch 复制当前会话状态"
+      },
+      "dialogue": [
+        { "speaker": "你", "avatar": "😈", "text": "不如我们把这段逻辑用 Rust 重新写一遍试试？" },
+        { "speaker": "Claude", "avatar": "🤖", "text": "好的！但我会覆盖掉你当前的 TypeScript 文件哦..." },
+        { "speaker": "你", "avatar": "✋", "text": "等等，万一失败了就全毁了！" },
+        { "speaker": "系统提示", "avatar": "💡", "text": "使用 /branch rust-experiment，它会克隆你此刻的所有上下文记忆，创建一个全新的独立会话。失败了？切回原来的会话即可！" }
+      ],
+      "steps": [
+        {
+          "id": "branching",
+          "instruction": "输入 `/branch rust-experiment` 分支当前会话",
+          "command": "/branch",
+          "type": "starts_with",
+          "prefix": "/branch",
+          "response": "🌱 会话已分叉\n\n已保存当前状态（ID: a1b2c3d4）。\n目前已进入新分支：[rust-experiment]\n\n> 你好！我们在全新的分支中，现在你想尝试什么？",
+          "hint": "输入 /branch 后面加上新分支的名字",
+          "xp": 120
+        }
+      ],
+      "knowledge": {
+        "title": "/branch 会话分叉",
+        "points": [
+          "/branch <name> 就像 git branch，完全克隆当前的对话上下文",
+          "非常适合用于高风险的重构、实验性想法探索",
+          "在这个分支里弄乱了上下文？直接丢弃即可",
+          "可以通过 /history 查看和切换过去的不同分支会话"
+        ]
+      },
+      "completionMessage": "🌱 实验开始！即使平行宇宙毁灭了，你的主时间线也依然安全。",
+      "reward": { "skill": "branching", "badge": "time-traveler" }
+    },
+    {
+      "id": 18,
+      "title": "目录通吃",
+      "subtitle": "用 /add-dir 一键提供海量上下文",
+      "category": "advanced",
+      "difficulty": 3,
+      "xpReward": 180,
+      "icon": "📁",
+      "unlockLevel": 0,
+      "scenario": {
+        "setting": "团队刚刚交接给你一个庞大的 UI 组件库，让你给里面所有的组件补写文档。",
+        "context": "文件太多了，用 @ 一一引用组件是不现实的。你需要让 Claude 一次性消化整个文件夹。",
+        "objective": "使用 /add-dir 添加整个目录"
+      },
+      "dialogue": [
+        { "speaker": "同事", "avatar": "👦", "text": "交接一下，src/components/ui/ 下面有 35 个组件，你今天把文档补全吧。" },
+        { "speaker": "你", "avatar": "🤯", "text": "35个？！我要写 35 次 @ 吗？" },
+        { "speaker": "系统提示", "avatar": "💡", "text": "不需要！使用 /add-dir 命令（或者 @文件夹路径/），Claude 会自动读取该目录下所有相关的代码文件。" }
+      ],
+      "steps": [
+        {
+          "id": "add-dir",
+          "instruction": "输入 `/add-dir src/components/ui` 将组件库添加到上下文",
+          "command": "/add-dir",
+          "type": "starts_with",
+          "prefix": "/add-dir",
+          "response": "📁 正在读取目录 src/components/ui...\n\n扫描完成！已加载：\n- 35 个 .tsx 文件\n- 12 个 .css 文件\n- 总计 4,521 行代码被加入上下文\n\n> 整个 UI 库的代码我都看过了，需要我怎么帮你生成文档？",
+          "hint": "输入 /add-dir 加上文件夹路径",
+          "xp": 120
+        }
+      ],
+      "knowledge": {
+        "title": "/add-dir 目录引入",
+        "points": [
+          "/add-dir <path> 会递归读取整个目录下的代码文件",
+          "Claude 会自动跳过 .gitignore 中的文件和二进制大文件",
+          "极大地加快批量处理任务的速度",
+          "⚠️ 注意：添加超大目录（如项目根目录）会迅速消耗 Token，请精确指定具体子目录"
+        ]
+      },
+      "completionMessage": "📁 鲸吞代码！35 个组件瞬间消化，现在可以批量生成文档了。",
+      "reward": { "skill": "add-dir", "badge": "folder-eater" }
+    }
+  ],
+  "categories": [
+    { "id": "basics", "name": "基础操作", "icon": "🌱", "color": "#22c55e", "description": "Claude Code 核心命令" },
+    { "id": "intermediate", "name": "进阶技巧", "icon": "⚡", "color": "#3b82f6", "description": "提升工作效率" },
+    { "id": "advanced", "name": "高级应用", "icon": "🚀", "color": "#8b5cf6", "description": "自动化与并行" },
+    { "id": "mastery", "name": "大师境界", "icon": "👑", "color": "#f59e0b", "description": "完全掌控 Claude Code" }
+  ]
+}

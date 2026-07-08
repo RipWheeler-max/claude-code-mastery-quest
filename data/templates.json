@@ -1,0 +1,104 @@
+{
+  "templates": [
+    {
+      "id": "slash-commands",
+      "name": "斜杠命令速查",
+      "description": "常用斜杠命令及其作用",
+      "category": "core",
+      "icon": "⚡",
+      "template": "常用斜杠命令：\n- /help - 查看帮助\n- /stop - 停止当前操作\n- /clear - 清除对话上下文\n- /compact - 压缩对话历史\n- /init - 创建 CLAUDE.md\n- /memory - 编辑持久化记忆\n- /model - 切换 AI 模型\n- /cost - 查看 token 消耗\n- /config - 修改配置\n- /fast - 切换快速模式",
+      "example": "输入 / 就能看到所有可用命令",
+      "unlockLevel": 1
+    },
+    {
+      "id": "context-tips",
+      "name": "上下文管理技巧",
+      "description": "管理对话上下文的最佳实践",
+      "category": "context",
+      "icon": "🧹",
+      "template": "上下文管理技巧：\n1. 换任务 → /clear 完全清空\n2. 对话太长 → /compact 压缩\n3. AI 跑偏 → 先 /compact，不行再 /clear\n4. 定期 /cost 检查消耗",
+      "example": "长对话时用 /compact 保留关键信息，换任务时用 /clear 彻底清空",
+      "unlockLevel": 3
+    },
+    {
+      "id": "claude-md",
+      "name": "CLAUDE.md 模板",
+      "description": "项目配置文件模板",
+      "category": "project",
+      "icon": "📋",
+      "template": "# 项目说明\n[项目名称和简介]\n\n# 技术栈\n- 框架：[框架名]\n- 语言：[语言]\n- 包管理器：[npm/pnpm/yarn]\n\n# 代码规范\n- 命名：[规范]\n- 注释：[语言]\n- 格式：[工具]\n\n# 约束\n- [重要约束1]\n- [重要约束2]",
+      "example": "/init 后编辑 CLAUDE.md，写清楚项目规则和约束",
+      "unlockLevel": 4
+    },
+    {
+      "id": "cost-tips",
+      "name": "成本控制技巧",
+      "description": "控制 token 消耗的方法",
+      "category": "efficiency",
+      "icon": "💰",
+      "template": "成本控制方法：\n1. 定期 /cost 查看消耗\n2. 简单任务用 /model haiku\n3. 长对话用 /compact 压缩\n4. 换任务用 /clear 清空\n5. 提问要精准，减少来回",
+      "example": "日常开发用 Sonnet，简单问答用 Haiku，复杂问题用 Opus",
+      "unlockLevel": 6
+    },
+    {
+      "id": "permissions",
+      "name": "权限管理模板",
+      "description": "安全权限配置建议",
+      "category": "security",
+      "icon": "🔐",
+      "template": "权限配置建议：\n- 文件读取：允许\n- 文件写入：询问\n- 命令执行：询问\n- 网络访问：询问\n- 删除操作：禁止（手动确认）",
+      "example": "/permissions 设置重要操作为询问模式",
+      "unlockLevel": 9
+    },
+    {
+      "id": "doctor-tips",
+      "name": "诊断排查清单",
+      "description": "问题排查步骤",
+      "category": "troubleshooting",
+      "icon": "🩺",
+      "template": "问题排查步骤：\n1. 运行 /doctor 检查环境\n2. 检查 Node.js 版本\n3. 检查登录状态\n4. 检查网络连接\n5. 检查权限设置\n6. 查看 /cost 是否超限",
+      "example": "出问题时先 /doctor，很多问题能自动发现",
+      "unlockLevel": 10
+    },
+    {
+      "id": "config-tips",
+      "name": "配置优化建议",
+      "description": "Claude Code 配置推荐",
+      "category": "customization",
+      "icon": "⚙️",
+      "template": "推荐配置：\n- 默认模型：Sonnet\n- 自动确认：重要操作询问\n- 输出格式：Markdown\n- 编辑器：VS Code\n- 快捷键：默认（或 /vim）",
+      "example": "/config 查看所有可配置项，按需调整",
+      "unlockLevel": 11
+    },
+    {
+      "id": "review-tips",
+      "name": "代码审查清单",
+      "description": "代码审查要点",
+      "category": "quality",
+      "icon": "🔍",
+      "template": "代码审查要点：\n1. 提交前 /review 检查\n2. 重点关注 bug 和安全\n3. 检查边界情况\n4. 验证错误处理\n5. 确认测试覆盖\n6. AI 建议要自己判断",
+      "example": "/review 发现的问题不一定都要改，要结合实际情况判断",
+      "unlockLevel": 12
+    },
+    {
+      "id": "loop-tips",
+      "name": "循环执行技巧",
+      "description": "自动化任务的最佳实践",
+      "category": "automation",
+      "icon": "🔁",
+      "template": "循环执行技巧：\n1. 先手动执行确认没问题\n2. 设置合理的执行间隔\n3. 明确退出条件\n4. 随时 Escape 可停止\n5. 注意 token 消耗",
+      "example": "/loop 30s 检查测试是否通过",
+      "unlockLevel": 14
+    },
+    {
+      "id": "workflow-tips",
+      "name": "工作流集成技巧",
+      "description": "集成设计和 PR 工作流",
+      "category": "workflow",
+      "icon": "🎨",
+      "template": "工作流集成：\n- /design - 同步设计系统\n- /pr-comments - 处理 PR 评论\n- /review - 代码审查\n- /loop - 自动化任务",
+      "example": "PR 审查流程：/review → 修改 → /pr-comments → 处理评论 → 合并",
+      "unlockLevel": 15
+    }
+  ]
+}
